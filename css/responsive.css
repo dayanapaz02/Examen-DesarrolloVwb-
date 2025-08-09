@@ -1,0 +1,283 @@
+/* ========================================
+   RESPONSIVE.CSS - Mejoras de Responsividad
+   ======================================== */
+
+/* Variables CSS para Breakpoints */
+:root {
+    --mobile-xs: 320px;
+    --mobile-sm: 480px;
+    --tablet: 768px;
+    --desktop-sm: 992px;
+    --desktop-md: 1200px;
+    --desktop-lg: 1400px;
+}
+
+/* Utilidades Responsive Generales */
+.text-center-mobile {
+    text-align: left;
+}
+
+.hidden-mobile {
+    display: block;
+}
+
+.visible-mobile {
+    display: none;
+}
+
+/* Mejoras para Navegación Mobile */
+@media (max-width: 992px) {
+    /* Header adaptativo */
+    .header-top-bar .discount-message {
+        font-size: 0.9rem;
+        padding: 0 10px;
+    }
+    
+    .header-main-section .main-content {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    /* Navegación responsive */
+    .main-nav {
+        display: none; /* Ocultar navegación principal en móvil */
+    }
+    
+    /* Botón hamburguesa (si se implementa) */
+    .mobile-menu-toggle {
+        display: block;
+        background: none;
+        border: none;
+        color: white;
+        font-size: 1.5rem;
+        cursor: pointer;
+        padding: 10px;
+    }
+    
+    .text-center-mobile {
+        text-align: center;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Contenedores más pequeños */
+    .container {
+        padding: 0 15px;
+    }
+    
+    /* Tipografía responsive */
+    h1 { font-size: 1.8rem; }
+    h2 { font-size: 1.5rem; }
+    h3 { font-size: 1.3rem; }
+    h4 { font-size: 1.1rem; }
+    
+    /* Botones más pequeños */
+    .btn {
+        padding: 8px 16px;
+        font-size: 0.9rem;
+    }
+    
+    /* Formularios responsive */
+    .form-control {
+        font-size: 16px; /* Previene zoom en iOS */
+        padding: 12px 15px;
+    }
+    
+    /* Tablas responsive */
+    .table-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    /* Grids adaptativos */
+    .row {
+        margin: 0 -10px;
+    }
+    
+    .col-mobile-full {
+        width: 100%;
+        padding: 0 10px;
+        margin-bottom: 20px;
+    }
+    
+    /* Utilidades de visibilidad */
+    .hidden-mobile {
+        display: none;
+    }
+    
+    .visible-mobile {
+        display: block;
+    }
+}
+
+@media (max-width: 576px) {
+    /* Contenedores aún más pequeños */
+    .container {
+        padding: 0 10px;
+    }
+    
+    /* Tipografía más pequeña */
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.3rem; }
+    h3 { font-size: 1.1rem; }
+    
+    /* Botones de anchura completa en móvil */
+    .btn-mobile-full {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+    
+    /* Espaciado reducido */
+    .p-mobile-sm {
+        padding: 10px !important;
+    }
+    
+    .m-mobile-sm {
+        margin: 10px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Ajustes para pantallas muy pequeñas */
+    .container {
+        padding: 0 8px;
+    }
+    
+    /* Texto más pequeño */
+    body {
+        font-size: 14px;
+    }
+    
+    /* Elementos de navegación simplificados */
+    .user-actions .action-item span {
+        display: none; /* Solo mostrar iconos */
+    }
+    
+    /* Modal ocupan toda la pantalla */
+    .modal-dialog {
+        margin: 0;
+        max-width: 100%;
+        height: 100vh;
+    }
+    
+    .modal-content {
+        height: 100vh;
+        border-radius: 0;
+    }
+}
+
+/* Mejoras para Tablets */
+@media (min-width: 768px) and (max-width: 1024px) {
+    .container {
+        padding: 0 20px;
+    }
+    
+    /* Grids para tablet */
+    .tablet-2-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+    
+    .tablet-3-col {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+}
+
+/* Mejoras para pantallas táctiles */
+@media (hover: none) and (pointer: coarse) {
+    /* Aumentar área de toque para elementos interactivos */
+    .btn, .btn-link, .action-item {
+        min-height: 44px;
+        min-width: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    /* Remover efectos hover en pantallas táctiles */
+    .card:hover {
+        transform: none;
+    }
+    
+    .btn:hover {
+        transform: none;
+    }
+}
+
+/* Mejoras para modo landscape en móviles */
+@media (max-height: 500px) and (orientation: landscape) {
+    .hero-section {
+        min-height: 250px;
+        padding: 20px 0;
+    }
+    
+    .modal-dialog {
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+}
+
+/* Mejoras para accesibilidad y legibilidad */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Mejoras para impresión */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    
+    .container {
+        max-width: 100%;
+        padding: 0;
+    }
+    
+    .btn {
+        border: 1px solid #000;
+        background: white !important;
+        color: black !important;
+    }
+}
+
+/* Utilidades adicionales para desarrolladores */
+.debug-grid {
+    outline: 1px solid red;
+}
+
+.debug-grid * {
+    outline: 1px solid blue;
+}
+
+/* Clases de utilidad responsive */
+.d-mobile-none { display: none; }
+.d-tablet-none { display: none; }
+.d-desktop-none { display: none; }
+
+@media (max-width: 767px) {
+    .d-mobile-block { display: block; }
+    .d-mobile-flex { display: flex; }
+    .d-mobile-grid { display: grid; }
+    .d-mobile-none { display: none; }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+    .d-tablet-block { display: block; }
+    .d-tablet-flex { display: flex; }
+    .d-tablet-grid { display: grid; }
+    .d-tablet-none { display: none; }
+}
+
+@media (min-width: 992px) {
+    .d-desktop-block { display: block; }
+    .d-desktop-flex { display: flex; }
+    .d-desktop-grid { display: grid; }
+    .d-desktop-none { display: none; }
+}
